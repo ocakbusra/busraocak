@@ -11,7 +11,7 @@ import heroBusraMobile from "./assets/hero-busra-new-640.jpg";
 import signatureBusra from "./assets/signature-busra.png";
 import aboutChild from "./assets/about-child-480.jpg";
 import aboutPortrait from "./assets/about-portrait-720.jpg";
-import mindfulnessBook from "./assets/mindfulness-book-720.jpg";
+import askBook from "./assets/ask-book.jpg";
 import { SpotifyTrackEmbed } from "./components/SpotifyTrackEmbed";
 import { LibraryPage } from "./library/LibraryPage";
 import { BookDetailPage } from "./library/BookDetailPage";
@@ -21,14 +21,23 @@ const photos = {
   hero: heroBusra,
   portrait: aboutPortrait,
   chair: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=700&q=85",
-  book: mindfulnessBook,
+  book: askBook,
   sea: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85",
   record: "https://images.unsplash.com/photo-1461360228754-6e81c478b882?auto=format&fit=crop&w=700&q=85",
+  street: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=85",
 };
 
 const posts = [
   {
     number: "01",
+    category: "SUBSTACK / KISA YAZI",
+    title: "Hikayesi Olan Bir Sokakta Yaşamak",
+    text: "İnsan, yeni bir şehirde yaşamaya başladığında, özellikle de merak ve hayret duygusu ile şehri incelemeye koyulmuşsa, şehirin hafızasını sokaklar üzerinden okumaya çalışıyor.",
+    image: photos.street,
+    url: "https://busraocak.substack.com/p/hikayesi-olan-bir-sokakta-yasamak",
+  },
+  {
+    number: "02",
     category: "SUBSTACK / KISA YAZI",
     title: "Herkesin Kendini Duymaktan Sağır Olduğu Bir Dünyada Başkasını Dinlemek Hakkında",
     text: "Zihnin gürültüsünü susturup başkasını can kulağıyla dinlemek; anlamayı, anlaşılmanın önüne koyarak birbirimize ve hayatın seslerine açılmak üzerine.",
@@ -36,7 +45,7 @@ const posts = [
     url: "https://substack.com/@busraocak/p-205030300?utm_source=profile&utm_medium=reader2",
   },
   {
-    number: "02",
+    number: "03",
     category: "SUBSTACK / KISA YAZI",
     title: "Yapay Zekayı Çocukça Değerlendirmek",
     text: "Yapay zekâyı hataları yüzünden bütünüyle reddetmek yerine, onu hukukta muhakemeyi ve yorumu çeşitlendiren bir araç olarak kullanmak üzerine.",
@@ -44,7 +53,7 @@ const posts = [
     url: "https://substack.com/@busraocak/p-190194506?utm_source=profile&utm_medium=reader2",
   },
   {
-    number: "03",
+    number: "04",
     category: "SUBSTACK / KISA YAZI",
     title: "Yazmak",
     text: "Yazmanın düşünceye beden, insana dayanıklılık ve yalnızlığa ortaklık kazandıran yaratıcı bir eylem oluşu; yazdıkça çoğalmak ve birlikte üretmek üzerine.",
@@ -66,10 +75,10 @@ const hermanosTracks = [
 ];
 
 const starArtists = [
-  { number: "01", name: "Hermanos Gutiérrez", note: "yolun, gün batımının ve uzak bir şehrin müziği" },
-  { number: "02", name: "Big Thief", note: "çıplak, dürüst ve biraz dağınık" },
-  { number: "03", name: "Radiohead", note: "zihnin içinden geçen elektrik" },
-  { number: "04", name: "Nick Drake", note: "sessizliğin içindeki en iyi eşlik" },
+  { number: "01", name: "Hermanos Gutiérrez", note: "yolun, yaşanmışların, yaşanacakların, dünyadaki tüm duyguların bir araya gelişinin müziği" },
+  { number: "02", name: "Malte Marten", note: "kitap okurken, yürüyüş yaparken, bir şeyler karalarken, en çok da sabah kahvemi içerken dinlemeyi en sevdiğim sanatçı" },
+  { number: "03", name: "Zimmer90", note: "motivasyonu yükselterek harekete geçiren özgün müzikler" },
+  { number: "04", name: "Oscar Anton", note: "yumuşak melodi ve seslerin birleşimi, gün içindeki düşüncelere iyi bir eşlikçi" },
 ];
 
 const archiveMonths = [
@@ -104,8 +113,8 @@ function MusicPage() {
       <section className="music-page-hero">
         <div className="music-page-heading">
           <p className="hero-kicker"><span className="red-dot" /> KİŞİSEL ARŞİV / MÜZİK</p>
-          <h1>müzik<br /><i>odası.</i></h1>
-          <p>Dinlediğim, dönüp dolaşıp bulduğum ve bazı günleri hatırlatan şarkıların küçük arşivi.</p>
+          <h1>müziğe<br /><i>dair.</i></h1>
+          <p>Müzik hayatı, duyguları ve anları anlamlandırmamda en büyük eşlikçim. Müdavimi olduğum parçaları tekrar tekrar dinlerken yeni sesleri ve melodileri keşfetmeyi de seviyorum. Bu sayfada dinlemeyi en sevdiğim sanatçıların yanı sıra her ayın özel parçalarını bulacaksın.</p>
         </div>
         <button className={needleOn ? "vinyl-player is-playing" : "vinyl-player"} onClick={placeNeedle} aria-label="Eylül seçkisini sayfa içinde dinle">
           <span className="vinyl-disc"><span className="vinyl-label">B.O.</span></span>
@@ -114,10 +123,10 @@ function MusicPage() {
         </button>
       </section>
       <section className="music-page-section music-stars">
-        <div className="music-page-section-top"><span className="section-label"><span className="red-line" /> 01 / YILDIZLAR</span><span className="section-meta">sınırlı sayıda / her zaman</span></div>
+        <div className="music-page-section-top"><span className="section-label"><span className="red-line" /> 01 / YILDIZLAR</span><span className="section-meta">Dönüp dolaşıp gün aşırı dinlediklerim</span></div>
         <div className="music-section-title-row">
           <h2>dinlemeyi en<br /><i>sevdiklerim.</i></h2>
-          <p>Hayatımın farklı dönemlerine eşlik eden, her dönüşte başka bir yerini duyduğum sanatçılar.</p>
+          <p>Her sanatçının yeri mutlaka özeldir, ancak buradaki sanatçılar benim için biraz daha özel</p>
         </div>
         <div className="artist-grid">
           {starArtists.map((artist) => (
@@ -336,11 +345,11 @@ function App() {
       <section className="shelf section-line" id="shelf">
         <div className="section-label"><span className="red-line" /> 05 / KİTAPLIK</div>
         <div className="shelf-grid">
-          <div className="shelf-image"><img src={photos.book} width="720" height="789" loading="lazy" decoding="async" alt="Masada açık bir kitap" /><span>şu an<br />okuyorum</span></div>
+          <div className="shelf-image"><img src={photos.book} width="934" height="1024" loading="lazy" decoding="async" alt="Elif Şafak - Aşk kitabı" /><span>şu an<br />okuyorum</span></div>
           <div className="quote-block">
             <Quote size={32} strokeWidth={1.2} />
-            <blockquote>“Der ki korkma...<br />Korkma!<br />Sev, hisset, bırak yaşam elinden tutsun.<br />Bırak yaşam seninle gerçekleşsin.”</blockquote>
-            <p>— Danny Penman, J. Mark G. Williams, Mindfulness</p>
+            <blockquote>“Şu hayatta tek başına inzivada kalarak, sadece kendi sesinin yankısını duyarak, Hakikat&apos;i keşfedemezsin. Kendini ancak bir başka insanın aynasında tam olarak görebilirsin.”</blockquote>
+            <p>— Elif Şafak, Aşk</p>
             <a href="/kitapligim" className="text-link">KİTAPLIĞA GÖZ AT <ArrowUpRight size={15} /></a>
           </div>
           <div className="shelf-side"><span className="vertical-text">saklamaya değer cümleler</span><span className="big-book-number">17</span></div>
