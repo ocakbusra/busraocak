@@ -11,22 +11,33 @@ import heroBusraMobile from "./assets/hero-busra-new-640.jpg";
 import signatureBusra from "./assets/signature-busra.png";
 import aboutChild from "./assets/about-child-480.jpg";
 import aboutPortrait from "./assets/about-portrait-720.jpg";
-import mindfulnessBook from "./assets/mindfulness-book-720.jpg";
+import askBook from "./assets/ask-book.jpg";
 import { SpotifyTrackEmbed } from "./components/SpotifyTrackEmbed";
+import { LibraryPage } from "./library/LibraryPage";
+import { BookDetailPage } from "./library/BookDetailPage";
 import { SiteHeader } from "./components/SiteHeader";
 
 const photos = {
   hero: heroBusra,
   portrait: aboutPortrait,
   chair: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=700&q=85",
-  book: mindfulnessBook,
+  book: askBook,
   sea: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85",
   record: "https://images.unsplash.com/photo-1461360228754-6e81c478b882?auto=format&fit=crop&w=700&q=85",
+  street: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=85",
 };
 
 const posts = [
   {
     number: "01",
+    category: "SUBSTACK / KISA YAZI",
+    title: "Hikayesi Olan Bir Sokakta Yaşamak",
+    text: "İnsan, yeni bir şehirde yaşamaya başladığında, özellikle de merak ve hayret duygusu ile şehri incelemeye koyulmuşsa, şehirin hafızasını sokaklar üzerinden okumaya çalışıyor.",
+    image: photos.street,
+    url: "https://busraocak.substack.com/p/hikayesi-olan-bir-sokakta-yasamak",
+  },
+  {
+    number: "02",
     category: "SUBSTACK / KISA YAZI",
     title: "Herkesin Kendini Duymaktan Sağır Olduğu Bir Dünyada Başkasını Dinlemek Hakkında",
     text: "Zihnin gürültüsünü susturup başkasını can kulağıyla dinlemek; anlamayı, anlaşılmanın önüne koyarak birbirimize ve hayatın seslerine açılmak üzerine.",
@@ -34,7 +45,7 @@ const posts = [
     url: "https://substack.com/@busraocak/p-205030300?utm_source=profile&utm_medium=reader2",
   },
   {
-    number: "02",
+    number: "03",
     category: "SUBSTACK / KISA YAZI",
     title: "Yapay Zekayı Çocukça Değerlendirmek",
     text: "Yapay zekâyı hataları yüzünden bütünüyle reddetmek yerine, onu hukukta muhakemeyi ve yorumu çeşitlendiren bir araç olarak kullanmak üzerine.",
@@ -42,7 +53,7 @@ const posts = [
     url: "https://substack.com/@busraocak/p-190194506?utm_source=profile&utm_medium=reader2",
   },
   {
-    number: "03",
+    number: "04",
     category: "SUBSTACK / KISA YAZI",
     title: "Yazmak",
     text: "Yazmanın düşünceye beden, insana dayanıklılık ve yalnızlığa ortaklık kazandıran yaratıcı bir eylem oluşu; yazdıkça çoğalmak ve birlikte üretmek üzerine.",
@@ -51,10 +62,126 @@ const posts = [
   },
 ];
 
+const monthlyTracks = [
+  { artist: "Durand Jones & The Indications", title: "Don't You Know", time: "03:20", url: "https://open.spotify.com/track/0jecTSpHjOy5CyqEdfod5c?si=1248e24b9ba0443f" },
+  { artist: "Rikas", title: "Last Train to London", time: "02:59", url: "https://open.spotify.com/track/5fewYZz1bCsj72vjSwSxzq?si=98df79669bfa40e6" },
+  { artist: "Pale Jay", title: "Quadris De Ouro", time: "03:30", url: "https://open.spotify.com/track/3BB5k0EArimPyCD1VYcFzR?si=df06742e4ee84843" },
+  { artist: "Medité", title: "The Times We Had", time: "01:49", url: "https://open.spotify.com/track/4zF8dpzhpxF3g3v780QEUf?si=3728ab1c60dc4eea" },
+];
+
 const hermanosTracks = [
   { artist: "Hermanos Gutiérrez", title: "L.a. Venganza", time: "02:51", url: "https://open.spotify.com/track/1B8HAaWutPZTrJOhcztZms?si=7f546f92017b4a18" },
   { artist: "Hermanos Gutiérrez", title: "Los Andes", time: "03:31", url: "https://open.spotify.com/track/3HGlaKMMFsTEaat5TZ9vJF?si=3a82cb4c1ba64c6c" },
 ];
+
+const starArtists = [
+  { number: "01", name: "Hermanos Gutiérrez", note: "yolun, yaşanmışların, yaşanacakların, dünyadaki tüm duyguların bir araya gelişinin müziği" },
+  { number: "02", name: "Malte Marten", note: "kitap okurken, yürüyüş yaparken, bir şeyler karalarken, en çok da sabah kahvemi içerken dinlemeyi en sevdiğim sanatçı" },
+  { number: "03", name: "Zimmer90", note: "motivasyonu yükselterek harekete geçiren özgün müzikler" },
+  { number: "04", name: "Oscar Anton", note: "yumuşak melodi ve seslerin birleşimi, gün içindeki düşüncelere iyi bir eşlikçi" },
+];
+
+const archiveMonths = [
+  {
+    month: "Ağustos 2026",
+    note: "geceye karışan şarkılar",
+    tracks: [
+      { artist: "Hermanos Gutiérrez", title: "Mesa Redonda", time: "02:55", url: "https://open.spotify.com/track/4MyceticLjPfqzkjzgFSgq?si=8d029d8a8bef43c1" },
+      { artist: "Big Thief", title: "Change", time: "04:44", url: "https://open.spotify.com/track/3HFBqhotJeEKHJzMEW31jZ" },
+      { artist: "Radiohead", title: "Weird Fishes / Arpeggi", time: "05:18", url: "https://open.spotify.com/track/0hOxNpxQZywAGQ0yaPfpod" },
+    ],
+  },
+  {
+    month: "Temmuz 2026",
+    note: "yavaşlayan günlere eşlik edenler",
+    tracks: [
+      { artist: "Nick Drake", title: "Pink Moon", time: "02:04", url: "https://open.spotify.com/track/16qzGrIMWoxerw2gnW0zuv" },
+      { artist: "FKA twigs", title: "Cellophane", time: "03:24", url: "https://open.spotify.com/track/3VwZqgfrM3xb1usuLprkTu" },
+    ],
+  },
+];
+
+function MusicPage() {
+  const [needleOn, setNeedleOn] = useState(false);
+
+  const placeNeedle = () => setNeedleOn(true);
+
+  return (
+    <main className="music-page-shell">
+      <SiteHeader active="music" />
+
+      <section className="music-page-hero">
+        <div className="music-page-heading">
+          <p className="hero-kicker"><span className="red-dot" /> KİŞİSEL ARŞİV / MÜZİK</p>
+          <h1>müziğe<br /><i>dair.</i></h1>
+          <p>Müzik hayatı, duyguları ve anları anlamlandırmamda en büyük eşlikçim. Müdavimi olduğum parçaları tekrar tekrar dinlerken yeni sesleri ve melodileri keşfetmeyi de seviyorum. Bu sayfada dinlemeyi en sevdiğim sanatçıların yanı sıra her ayın özel parçalarını bulacaksın.</p>
+        </div>
+        <button className={needleOn ? "vinyl-player is-playing" : "vinyl-player"} onClick={placeNeedle} aria-label="Eylül seçkisini sayfa içinde dinle">
+          <span className="vinyl-disc"><span className="vinyl-label">B.O.</span></span>
+          <span className="vinyl-needle"><span className="needle-arm" /><span className="needle-head" /></span>
+          <span className="vinyl-caption">iğneyi tak / eylül seçkisini aç</span>
+        </button>
+      </section>
+      <section className="music-page-section music-stars">
+        <div className="music-page-section-top"><span className="section-label"><span className="red-line" /> 01 / YILDIZLAR</span><span className="section-meta">Dönüp dolaşıp gün aşırı dinlediklerim</span></div>
+        <div className="music-section-title-row">
+          <h2>dinlemeyi en<br /><i>sevdiklerim.</i></h2>
+          <p>Her sanatçının yeri mutlaka özeldir, ancak buradaki sanatçılar benim için biraz daha özel</p>
+        </div>
+        <div className="artist-grid">
+          {starArtists.map((artist) => (
+            <article className="artist-card" key={artist.number}>
+              <span>{artist.number}</span>
+              <h3>{artist.name}</h3>
+              <p>{artist.note}</p>
+              <i>★</i>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="music-page-section music-monthly" id="music-monthly">
+        <div className="music-page-section-top"><span className="section-label"><span className="red-line" /> 02 / BU AYIN YILDIZLARI</span><span className="section-meta">eylül 2026</span></div>
+        <div className="music-monthly-layout">
+          <div>
+            <h2>bu ay<br /><i>neleri dinliyordum?</i></h2>
+            <p>Ayın içinden seçip sakladığım dört parça. İğneyi yerleştirdiğinde ilk şarkı başlar; gerisini listeden seçebilirsin.</p>
+          </div>
+          <div className="spotify-track-list music-page-track-list">
+            {monthlyTracks.map((track, index) => (
+              <article className="spotify-track-card" key={track.title}>
+                <div className="spotify-track-card-meta"><span>0{index + 1}</span><strong>{track.title}</strong><small>{track.artist} / {track.time}</small></div>
+                <SpotifyTrackEmbed track={track} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="music-page-section music-archive">
+        <div className="music-page-section-top"><span className="section-label"><span className="red-line" /> 03 / ARŞİV</span><span className="section-meta">geçmiş aylar</span></div>
+        <div className="archive-heading"><h2>geçmişte<br /><i>ne vardı?</i></h2><p>Her ay değişen ama hiçbir zaman tamamen kaybolmayan küçük listeler.</p></div>
+        <div className="archive-list">
+          {archiveMonths.map((archive) => (
+            <article className="archive-month" key={archive.month}>
+              <div className="archive-month-heading"><h3>{archive.month}</h3><p>{archive.note}</p></div>
+              <div className="archive-tracks">
+                {archive.tracks.map((track, index) => (
+                  <article className="archive-embed-track" key={track.title}>
+                    <div className="archive-track-meta"><span>{String(index + 1).padStart(2, "0")}</span><strong>{track.title}</strong><em>{track.artist}</em><small>{track.time}</small></div>
+                    <SpotifyTrackEmbed track={track} />
+                  </article>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer className="music-page-footer"><a href="#top">ana sayfaya dön <ArrowUpRight size={15} /></a><span>müzik, yolun diğer adı.</span></footer>
+    </main>
+  );
+}
 
 function SoundtrackFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -89,6 +216,7 @@ function SoundtrackFilm() {
 
 function App() {
   const [currentHash, setCurrentHash] = useState(() => window.location.hash);
+  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
 
   useEffect(() => {
     const onHashChange = () => setCurrentHash(window.location.hash);
@@ -97,10 +225,15 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (currentHash) {
+    if (currentHash && currentHash !== "#music") {
       requestAnimationFrame(() => document.getElementById(currentHash.slice(1))?.scrollIntoView());
     }
   }, [currentHash]);
+
+  if (pathname === "/kitapligim") return <LibraryPage />;
+  if (pathname.startsWith("/book/")) return <BookDetailPage id={decodeURIComponent(pathname.slice(6))} />;
+
+  if (currentHash === "#music" || currentHash.startsWith("#music-")) return <MusicPage />;
 
   return (
     <main className="site-shell">
@@ -120,6 +253,7 @@ function App() {
               decoding="async"
               alt="Siyah beyaz yol manzarası"
             />
+            <span className="image-caption">bir yerlerde<br />burayla başka bir yer arasında — 2026</span>
           </div>
           <div className="hero-editorial-copy">
             <p className="hero-mini-label">Merhaba,</p>
@@ -203,6 +337,7 @@ function App() {
                 <SpotifyTrackEmbed track={track} />
               </article>
             ))}
+            <a className="monthly-note-link" href="#music-monthly">Her mevsimin, her ayın bir müziği oluyor. Bu ayın seçkisini görmek için tıkla. <ArrowUpRight size={14} /></a>
           </div>
         </div>
       </section>
@@ -210,11 +345,12 @@ function App() {
       <section className="shelf section-line" id="shelf">
         <div className="section-label"><span className="red-line" /> 05 / KİTAPLIK</div>
         <div className="shelf-grid">
-          <div className="shelf-image"><img src={photos.book} width="720" height="789" loading="lazy" decoding="async" alt="Masada açık bir kitap" /><span>şu an<br />okuyorum</span></div>
+          <div className="shelf-image"><img src={photos.book} width="934" height="1024" loading="lazy" decoding="async" alt="Elif Şafak - Aşk kitabı" /><span>şu an<br />okuyorum</span></div>
           <div className="quote-block">
             <Quote size={32} strokeWidth={1.2} />
-            <blockquote>“Der ki korkma...<br />Korkma!<br />Sev, hisset, bırak yaşam elinden tutsun.<br />Bırak yaşam seninle gerçekleşsin.”</blockquote>
-            <p>— Danny Penman, J. Mark G. Williams, Mindfulness</p>
+            <blockquote>“Şu hayatta tek başına inzivada kalarak, sadece kendi sesinin yankısını duyarak, Hakikat&apos;i keşfedemezsin. Kendini ancak bir başka insanın aynasında tam olarak görebilirsin.”</blockquote>
+            <p>— Elif Şafak, Aşk</p>
+            <a href="/kitapligim" className="text-link">KİTAPLIĞA GÖZ AT <ArrowUpRight size={15} /></a>
           </div>
           <div className="shelf-side"><span className="vertical-text">saklamaya değer cümleler</span><span className="big-book-number">17</span></div>
         </div>
